@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development and Evaluation of a Biodegradable Nursery Bag Utilizing Okra (Abelmoschus esculentus) and Taro (Colocasia esculenta)</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230f4c81'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%23ff5fae'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./SoS.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <h1>“Development and Evaluation of a Biodegradable Nursery Bag Utilizing Okra (Abelmoschus esculentus) and Taro (Colocasia esculenta)”</h1>
+                <p><strong>Significance fo the Study</strong></p>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="toggle-edit">Edit Page</button>
+            <button id="save-changes" disabled>Save Changes</button>
+            <button id="reset-changes">Reset Changes</button>
+        </div>
+
+        <main id="editable-content" contenteditable="false">
+            <section class="section">
+                <p>This study is significant because it explores the potential of okra (Abelmoschus escolentus) and taro (Colocasia esculenta) as plant-based materials for developing an alternative nursery bag. By evaluating the water resistance of the developed prototype, this study may provide preliminary information about the suitability of these alternative materials in producing an alternative nursery bag.</p>
+                <br>
+                <p><strong>Environmental Sector.</strong> This study may contribute to environmental sustainability by exploring the potential of biodegradable and compostable materials as alternatives to conventional plastic nursery bag. If further testing establishes that the developed nursery bag is suitable for its intended purpose and can properly decompose under conditions, it may offer another option for reducing plastic waste and its potential contribution to environmental pollution.</p>
+                <br>
+                <p><strong>Agricultural Industry and Farmers.</strong> This study may provide information about the potential use of okra and taro in developing alternative agricultural products. If the materials proves feasible for further development, they may create opportunities for utilizing these plant materials in the production of biodegradable products and may provide additional market possibilities for farmers. Furthermore, if the developed nursery bag is proven suitable for direct planting and capable of decomposing in soil, it may offer farmers a convenient alternative by reducing the need to remove the seedlings from their containers before transplanting.</p>
+                <br>
+                <p><strong>Nursery Operators and Gardeners.</strong> This study may provide preliminary information about the potential use of an okra-taro nursery bag as an alternative to conventional plastic nursery bags. The water resistance test will determine how long the developed bags can be expose to water before losing their structural integrity. The results may help identify the prototype’s strengths and limitations and determine whether it requires further improvements before it can be considered for practical nursery applications.</p>
+            </section>
+                
+        </main>
+    </div>
+
+    <script>
+        const editable = document.getElementById('editable-content');
+        const toggle = document.getElementById('toggle-edit');
+        const save = document.getElementById('save-changes');
+        const reset = document.getElementById('reset-changes');
+        const STORAGE_KEY = 'eapp-editable-html';
+
+        function loadSavedContent() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                editable.innerHTML = saved;
+            }
+        }
+
+        function setEditMode(enabled) {
+            editable.contentEditable = enabled ? 'true' : 'false';
+            toggle.textContent = enabled ? 'Stop Editing' : 'Edit Page';
+            save.disabled = !enabled;
+            editable.classList.toggle('editing', enabled);
+        }
+
+        toggle.addEventListener('click', () => {
+            const enable = editable.contentEditable !== 'true';
+            setEditMode(enable);
+        });
+
+        save.addEventListener('click', () => {
+            localStorage.setItem(STORAGE_KEY, editable.innerHTML);
+            save.textContent = 'Saved!';
+            setTimeout(() => save.textContent = 'Save Changes', 1200);
+        });
+
+        reset.addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        });
+
+        loadSavedContent();
+    </script>
+</body>
+</html>
